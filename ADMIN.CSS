@@ -1,0 +1,313 @@
+
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+}
+
+/* Main Layout */
+.container {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    background-color: #1996d0;
+    color: white;
+    padding: 25px;
+}
+
+.sidebar h1 {
+    font-size: 28px;
+    margin-bottom: 75px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: white;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.sidebar a:hover {
+    opacity: 0.75;
+}
+
+.bottom-nav {
+    margin-top: 65px;
+}
+
+/* Main Content */
+.main-content {
+    background-color: white;
+    min-width: 0;
+}
+
+/* Header */
+.header {
+    height: 90px;
+    padding: 20px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex: 1;
+    max-width: 620px;
+}
+
+.search span {
+    font-size: 30px;
+}
+
+.search input {
+    width: 100%;
+    height: 38px;
+    border: 2px solid #ccc;
+    border-radius: 25px;
+    padding: 10px;
+    outline: none;
+}
+
+.search input:focus {
+    border-color: #1996d0;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.notification {
+    font-size: 22px;
+}
+
+.profile-icon {
+    width: 48px;
+    height: 48px;
+    border: 2px solid skyblue;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+/* Welcome Section */
+.welcome {
+    min-height: 135px;
+    padding: 20px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ccc;
+}
+
+.welcome-user {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.avatar {
+    font-size: 45px;
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+}
+
+.welcome-user p {
+    margin-bottom: 5px;
+}
+
+.welcome-user h3 {
+    font-size: 17px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.buttons button {
+    background-color: #1996d0;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 13px 25px;
+    cursor: pointer;
+}
+
+.buttons button:hover {
+    background-color: #087bb4;
+}
+
+/* Dashboard Content */
+.dashboard-content {
+    padding: 40px 25px;
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    gap: 30px;
+}
+
+.dashboard-content h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+/* Project Cards */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.project-card {
+    background-color: white;
+    border-left: 6px solid #e5b91c;
+    border-radius: 7px;
+    padding: 25px 20px;
+    min-height: 210px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+
+    display: flex;
+    flex-direction: column;
+}
+
+.project-card h3 {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.project-card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.icons {
+    margin-top: auto;
+    text-align: right;
+    padding-top: 15px;
+    font-size: 21px;
+    cursor: pointer;
+}
+
+/* Announcements */
+.announcement-card {
+    padding: 10px 18px;
+    background-color: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    border-radius: 7px;
+}
+
+.announcement {
+    padding: 15px 0;
+}
+
+.announcement + .announcement {
+    border-top: 1px solid #ccc;
+}
+
+.announcement h3 {
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.announcement p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Responsive Design */
+@media (max-width: 1100px) {
+    .container {
+        grid-template-columns: 210px 1fr;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-content {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        min-height: auto;
+    }
+
+    .sidebar h1 {
+        margin-bottom: 20px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .bottom-nav {
+        margin-top: 20px;
+    }
+
+    .header {
+        padding: 15px;
+    }
+
+    .user-info h3 {
+        display: none;
+    }
+
+    .welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .dashboard-content {
+        grid-template-columns: 1fr;
+        padding: 25px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .buttons {
+        width: 100%;
+    }
+
+    .buttons button {
+        flex: 1;
+        padding: 12px;
+    }
+}
